@@ -122,11 +122,30 @@
       link.textContent = "Написать по почте";
       channels.append(link);
     }
-    note.textContent = chatCount
-      ? "Скопируйте текст, откройте чат и отправьте его координатору."
-      : hasEmail
-        ? "Откройте письмо с вашим текстом в почтовом приложении."
-        : "Это предварительная версия сайта. Контакты координатора появятся здесь. Пока можно скопировать текст обращения.";
+
+    const phone = String(contacts.phone || "").trim().replace(/[\s()-]/g, "");
+    const hasPhone = /^\+[1-9]\d{7,14}$/.test(phone);
+    if (hasPhone) {
+      const link = document.createElement("a");
+      link.className = "cp-channel";
+      link.href = "tel:" + phone;
+      const readablePhone = phone.replace(/^\+7(\d{3})(\d{3})(\d{2})(\d{2})$/, "+7 $1 $2-$3-$4");
+      link.textContent = "Позвонить " + readablePhone;
+      channels.append(link);
+    }
+
+    if (chatCount) {
+      note.textContent = "Скопируйте текст, откройте чат и отправьте его координатору.";
+    } else if (hasEmail) {
+      note.textContent = "Откройте письмо с вашим текстом в почтовом приложении.";
+    } else if (hasPhone) {
+      note.textContent = "Позвоните координатору. Подготовленный текст поможет обсудить поездку и задать вопросы.";
+    } else {
+      note.textContent = "Это предварительная версия сайта. Контакты координатора появятся здесь. Пока можно скопировать текст обращения.";
+    }
+    if (hasPhone && (chatCount || hasEmail)) {
+      note.textContent += " Также можно позвонить координатору.";
+    }
   }
 
   document.addEventListener("click", (event) => {

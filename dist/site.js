@@ -41,7 +41,11 @@
       if (url.protocol === "https:" && !url.username && !url.password) addContact(label, url.href, true);
     } catch { /* Skip incomplete contact addresses. */ }
   }
-  if (contacts.phone && /^\+\d{7,15}$/.test(contacts.phone)) addContact("Позвонить " + contacts.phone, "tel:" + contacts.phone, false);
+  const phone = String(contacts.phone || "").trim().replace(/[\s()-]/g, "");
+  if (/^\+[1-9]\d{7,14}$/.test(phone)) {
+    const readablePhone = phone.replace(/^\+7(\d{3})(\d{3})(\d{2})(\d{2})$/, "+7 $1 $2-$3-$4");
+    addContact("Позвонить " + readablePhone, "tel:" + phone, false);
+  }
   if (contacts.email && /^[^\s@?&#]+@[^\s@?&#]+\.[^\s@?&#]+$/.test(contacts.email)) {
     addContact("Написать по почте", "mailto:" + encodeURIComponent(contacts.email).replace("%40", "@"), false);
   }

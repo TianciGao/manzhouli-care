@@ -3,6 +3,6 @@
 window.CARE_CONTACTS = {
   maxUrl: "",
   telegramUrl: "",
-  phone: "",
+  phone: "+79029173990",
   email: ""
 };
