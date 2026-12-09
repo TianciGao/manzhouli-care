@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153f3d">
+  <meta name="description" content="Планирование поездки на лечение в Маньчжурию. Уточним сроки и расходы, поможем с записью, переводом и проживанием.">
+  <title>Маньчжурия рядом — поездка на лечение в Китай</title>
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./planner.css">
+  <script defer src="./contacts.js"></script>
+  <script defer src="./planner.js"></script>
+  <script defer src="./site.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">К содержанию</a>
+  <svg aria-hidden="true" focusable="false" class="icons" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M19.5 10c0 5-7.5 11-7.5 11s-7.5-6-7.5-11a7.5 7.5 0 1 1 15 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="chat" viewBox="0 0 24 24"><path d="M20.5 11.6a8.6 8.6 0 0 1-8.8 8.5c-1.6 0-3.1-.4-4.3-1l-4.2 1.3 1.2-4.1a8.4 8.4 0 0 1-1.4-4.7A8.6 8.6 0 0 1 11.7 3a8.6 8.6 0 0 1 8.8 8.6Z"/><path d="M7.8 10.1h7.6m-7.6 3.8h4.8"/></symbol>
+    <symbol id="tooth" viewBox="0 0 24 24"><path d="M11.9 5c-1.4-.7-2.6-1.4-4.4-1.4-2.2 0-3.8 1.8-3.8 4.1 0 3 2 4.2 2.5 7.6.4 2.9.9 5.3 2.2 5.3 1.9 0 1.5-6.8 3.6-6.8s1.6 6.8 3.6 6.8c1.2 0 1.8-2.4 2.2-5.3.5-3.4 2.5-4.6 2.5-7.6 0-2.3-1.6-4.1-3.8-4.1-1.8 0-2.8.8-4.6 1.4Z"/><path d="M9.8 4.3c.9.6 2.4 1.5 4 1.7"/></symbol>
+    <symbol id="clinic" viewBox="0 0 24 24"><rect x="3" y="6.8" width="18" height="14" rx="3"/><path d="M8.2 6.7V5.1a2 2 0 0 1 2-2h3.6a2 2 0 0 1 2 2v1.6M12 10.2V17m-3.4-3.4h6.8"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path d="M10.4 3.1c.7 4.9 2.3 6.6 6.5 7.4-4.2.9-5.8 2.7-6.5 7.6-.7-4.9-2.4-6.7-6.5-7.6 4.1-.8 5.8-2.5 6.5-7.4Z"/><path d="M18.5 13.5c.3 2.5 1.1 3.5 3.1 4-2 .4-2.8 1.4-3.1 3.7-.4-2.3-1.2-3.3-3.2-3.7 2-.5 2.8-1.5 3.2-4Z"/></symbol>
+    <symbol id="language" viewBox="0 0 24 24"><path d="M3 5.5h11.3m-6-2.2v2.2m3.3 0c-.5 4.9-3.2 8-7.6 10m1.8-7.2c.8 2.1 2.3 3.9 4.4 5.1M12 20l4.3-10.7h.6L21.2 20m-7.5-3.2h5.8"/></symbol>
+    <symbol id="list" viewBox="0 0 24 24"><rect x="4.5" y="3" width="15" height="18" rx="2.5"/><path d="M8 8h8m-8 4h8m-8 4h5"/></symbol>
+    <symbol id="home" viewBox="0 0 24 24"><path d="m2.8 10.6 8.1-7a1.8 1.8 0 0 1 2.2 0l8.1 7M5 9.2v10.2a1.2 1.2 0 0 0 1.2 1.2h11.6a1.2 1.2 0 0 0 1.2-1.2V9.2m-9.2 11.2v-6.8h4.4v6.8"/></symbol>
+    <symbol id="calendar" viewBox="0 0 24 24"><rect x="3.3" y="5" width="17.4" height="15.4" rx="2.1"/><path d="M7.5 2.7v4.1m9-4.1v4.1M3.3 10h17.4m-12.4 5 2.2 2.2 4.6-4.4"/></symbol>
+  </svg>
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <a class="brand" href="#top" aria-label="Маньчжурия рядом, главная"><img src="./assets/mark.svg" width="41" height="41" alt=""><span>Маньчжурия <b>рядом</b></span></a>
+      <nav class="desktop-nav" aria-label="Основное меню"><a href="#directions">Направления</a><a href="#process">Как это работает</a><a href="#faq">Вопросы</a></nav>
+      <a class="header-contact" href="#contact"><svg class="icon"><use href="#chat"/></svg>Связаться</a>
+      <button class="mobile-menu" type="button" aria-controls="mobile-nav" aria-expanded="false" aria-label="Открыть меню"><i></i><i></i><i></i></button>
+    </div>
+    <nav id="mobile-nav" hidden aria-label="Мобильное меню"><a href="#directions">Направления</a><a href="#process">Как это работает</a><a href="#faq">Вопросы</a><a href="#contact">Связаться</a></nav>
+  </header>
+  <main id="main">
+    <section class="hero-zone" aria-labelledby="hero-title"><div class="hero wrap">
+      <div class="hero-copy">
+        <p class="location"><svg class="icon"><use href="#pin"/></svg>Маньчжурия, Китай</p>
+        <h1 id="hero-title">На лечение<br><em>в Китай</em></h1>
+        <p class="intro">Поможем спланировать поездку, записаться в клинику и понять расходы заранее. В Маньчжурии вас встретит русскоязычный координатор.</p>
+        <button class="btn-primary" type="button" data-plan><svg class="icon"><use href="#calendar"/></svg>Спланировать поездку</button>
+        <p class="free-note">Предварительный план поездки — бесплатно</p>
+      </div>
+      <div class="hero-visual">
+        <picture><img src="./assets/consultation.webp" alt="Иллюстрация встречи с координатором для обсуждения поездки" width="1440" height="960" fetchpriority="high"></picture>
+        <div class="photo-tag"><svg class="icon"><use href="#chat"/></svg>Общение на русском</div>
+      </div>
+    </div></section>
+    <section class="benefits" aria-label="С чем мы помогаем"><div class="wrap benefit-inner">
+      <div><svg class="icon"><use href="#list"/></svg><span>Смета до поездки</span></div>
+      <div><svg class="icon"><use href="#language"/></svg><span>Перевод на приёме</span></div>
+      <div><svg class="icon"><use href="#home"/></svg><span>Проживание и питание</span></div>
+    </div></section>
+    <section id="directions" class="wrap section directions" aria-labelledby="directions-title">
+      <div class="section-head"><h2 id="directions-title">Направления</h2><p>Выберите, с каким вопросом хотите обратиться.</p></div>
+      <div class="cards">
+        <article class="card dental"><div class="card-icon"><svg class="icon"><use href="#tooth"/></svg></div><h3>Стоматология</h3><p>Уточним стоимость приёма и сколько визитов может понадобиться для протезирования или лечения зубов.</p><button class="card-link" type="button" data-plan="Стоматология">Узнать о поездке</button></article>
+        <article class="card tests"><div class="card-icon"><svg class="icon"><use href="#clinic"/></svg></div><h3>Обследования</h3><p>Узнаем, какие обследования доступны в клинике, как к ним подготовиться и когда получить результаты.</p><button class="card-link" type="button" data-plan="Обследования">Узнать о поездке</button></article>
+        <article class="card beauty"><div class="card-icon"><svg class="icon"><use href="#spark"/></svg></div><h3>Эстетическая медицина</h3><p>Согласуем консультацию специалиста и уточним, сколько времени заложить на визит и повторный осмотр.</p><button class="card-link" type="button" data-plan="Эстетическая медицина">Узнать о поездке</button></article>
+      </div>
+    </section>
+    <section id="process" class="process"><div class="wrap process-inner">
+      <div><p class="overline">До и после поездки</p><h2>Как это<br><em>работает</em></h2></div>
+      <ol class="steps">
+        <li><div><h3>Расскажите о планах</h3><p>Выберите направление и удобный месяц. Для первого обращения достаточно вопросов о поездке.</p></div></li>
+        <li><div><h3>Получите предварительный расчёт</h3><p>Уточним у клиники даты приёма и ориентир по стоимости. Отдельно укажем расходы на перевод, проживание и дорогу.</p></div></li>
+        <li><div><h3>Приезжайте по записи</h3><p>Согласуем встречу и сопровождение в клинику. После возвращения поможем связаться с врачом или записаться повторно.</p></div></li>
+      </ol>
+    </div></section>
+    <section id="faq" class="wrap faq section"><div><p class="overline">Перед поездкой</p><h2>Частые<br><em>вопросы</em></h2></div>
+      <div class="questions">
+        <details><summary>Что входит в бесплатный план?</summary><p>Подбор клиники по вашему запросу, возможные даты и предварительный расчёт расходов. Стоимость приёма, проживания, перевода и транспорта обсудим отдельно.</p></details>
+        <details><summary>Можно ли узнать точную цену заранее?</summary><p>До поездки мы запросим у клиники ориентировочную стоимость. Окончательный план лечения и его цену вы обсудите с врачом после осмотра.</p></details>
+        <details><summary>Кто будет переводить на приёме?</summary><p>По вашему запросу организуем русскоязычное сопровождение. До бронирования согласуем, на каких приёмах будет переводчик и сколько это стоит.</p></details>
+        <details><summary>Как задать вопрос после возвращения?</summary><p>Напишите своему координатору в том же чате. Поможем передать вопрос в клинику и узнать, как организовать повторную консультацию.</p></details>
+      </div>
+    </section>
+    <section id="contact" class="wrap contact-section"><div class="contact-box"><div><p class="overline">Связь с координатором</p><h2>Обсудим вашу поездку?</h2><p>Подготовьте короткое обращение на русском языке.</p></div><div class="contact-actions"><div data-contact-links></div><button class="btn-light" type="button" data-plan><svg class="icon"><use href="#chat"/></svg>Подготовить обращение</button></div></div></section>
+  </main>
+  <footer class="wrap footer"><a class="brand" href="#top"><img src="./assets/mark.svg" width="34" height="34" alt=""><span>Маньчжурия <b>рядом</b></span></a><p>Организация поездок. Диагностику и лечение проводят врачи выбранной клиники.</p></footer>
+</body>
+</html>

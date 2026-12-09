@@ -1,0 +1,164 @@
+html.care-planner-open { overflow: hidden; }
+
+dialog.care-planner {
+  width: min(36rem, calc(100% - 1.5rem));
+  max-width: none;
+  max-height: calc(100% - 1.5rem);
+  max-height: calc(100dvh - 1.5rem);
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  margin: auto;
+  padding: 0;
+  color: #173747;
+  background: #fff;
+  border: 1px solid #c8dce2;
+  border-radius: 1.5rem;
+  box-shadow: 0 1.2rem 5rem #13323f40;
+  font: inherit;
+  text-align: left;
+  letter-spacing: normal;
+  overflow: auto;
+}
+.care-planner:not([open]), .care-planner [hidden] { display: none !important; }
+.care-planner::backdrop { background: rgb(12 32 44 / 59%); }
+.care-planner .cp-shell { padding: clamp(1.25rem, 3.8vw, 2rem); }
+.care-planner .cp-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: .75rem;
+}
+.care-planner .cp-header h2 {
+  margin: .25rem 0 0;
+  color: #173747;
+  font-family: inherit;
+  font-weight: 650;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  line-height: 1.14;
+  letter-spacing: -.035em;
+}
+.care-planner .cp-header h2:focus { outline: none; }
+.care-planner .cp-close {
+  display: grid;
+  flex: 0 0 2.75rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  min-height: 0;
+  place-items: center;
+  padding: 0;
+  border: 1px solid #d5e2e7;
+  border-radius: 50%;
+  color: #244858;
+  background: #f1f7f8;
+  cursor: pointer;
+}
+.care-planner .cp-intro, .care-planner .cp-note, .care-planner .cp-status {
+  color: #41606d;
+  font-size: 1rem;
+  line-height: 1.45;
+  letter-spacing: normal;
+}
+.care-planner .cp-intro { margin: .7rem 0 1.3rem; }
+.care-planner .cp-fields { display: grid; gap: .9rem; }
+.care-planner .cp-field, .care-planner .cp-checklist legend {
+  display: grid;
+  gap: .35rem;
+  margin: 0;
+  color: #173747;
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.care-planner select, .care-planner textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  background-color: #f5fafb;
+  color: #183545;
+  border: 1px solid #9db4be;
+  border-radius: .65rem;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+.care-planner select {
+  min-height: 3rem;
+  padding: .55rem 2.65rem .55rem .85rem;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2337515e' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 6 5 5 5-5'/%3E%3C/svg%3E");
+  background-position: right .9rem center;
+  background-size: 1rem;
+  background-repeat: no-repeat;
+}
+.care-planner textarea { resize: vertical; min-height: 8rem; padding: .8rem; }
+.care-planner .cp-checklist {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+  gap: .15rem .4rem;
+  margin: 1.05rem 0 1.3rem;
+  padding: 0;
+  border: 0;
+}
+.care-planner .cp-checklist legend { margin-bottom: .2rem; padding: 0; }
+.care-planner .cp-checklist label {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  gap: .55rem;
+  margin: 0;
+  color: #234754;
+  font-size: 1rem;
+  line-height: 1.3;
+  cursor: pointer;
+}
+.care-planner .cp-checklist input {
+  flex: 0 0 1.15rem;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0;
+  accent-color: #096b6d;
+}
+.care-planner .cp-primary, .care-planner .cp-channel, .care-planner .cp-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 2.9rem;
+  padding: .65rem 1.15rem;
+  border: 1px solid transparent;
+  border-radius: 2rem;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: normal;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.care-planner .cp-primary { background: #126568; color: #fff; }
+.care-planner .cp-primary:hover { background: #094e52; }
+.care-planner .cp-note { margin: .85rem 0 1rem; }
+.care-planner .cp-actions, .care-planner .cp-channels { display: flex; flex-wrap: wrap; gap: .5rem; }
+.care-planner .cp-channels:empty { display: none; }
+.care-planner .cp-channel { background: #ecf5f6; color: #145659; border-color: #bfdbdf; }
+.care-planner .cp-back {
+  color: #235d67;
+  padding: .5rem 0;
+  border: 0;
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.care-planner .cp-status { margin: .45rem 0 0; color: #165154; }
+.care-planner .cp-status:empty { margin: 0; }
+.care-planner :is(button, input, select, textarea, a):focus-visible {
+  outline: 3px solid #086d8b;
+  outline-offset: 3px;
+}
+@media (max-width: 29rem) {
+  .care-planner .cp-checklist { grid-template-columns: 1fr; }
+  .care-planner .cp-form > .cp-primary { width: 100%; }
+}
